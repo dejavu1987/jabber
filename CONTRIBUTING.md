@@ -55,9 +55,9 @@ depend on `Math.random()`, so some paths are hit rarely.
 5. If you change or add public API, update `readme.md` too. The readme's API tables and
    examples are meant to match the code exactly, so please run any snippet you add.
 
-CI runs `npm ci`, `npm run build` and `npm test` on Node.js 22 for every push and pull
-request. Publishing to npm and GitHub Packages happens only when a GitHub release is
-created.
+CI runs `npm ci`, `npm run build` and `npm test` on Node.js 22 for every pull request
+against `master` and every push to `master`. Publishing to npm and GitHub Packages
+happens only when a GitHub release is created.
 
 ## Things to keep in mind
 

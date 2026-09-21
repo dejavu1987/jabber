@@ -134,5 +134,21 @@ class Jabber {
   _jsUcfirst(str: string) {
     return str.charAt(0).toUpperCase() + str.slice(1);
   }
+
+  /**
+   * Alias of the class itself. Builds before 1.6.0 used `export default`,
+   * which compiles to `exports.default`, so CommonJS callers had to write
+   * `require("jabber").default`. Keeping this alias means those callers
+   * continue to work.
+   */
+  static default: typeof Jabber;
 }
-export default Jabber;
+
+Jabber.default = Jabber;
+
+/**
+ * Exported with `export =` so that `require("jabber")` returns the class
+ * itself. TypeScript and ES module consumers can still write
+ * `import Jabber from "jabber"`.
+ */
+export = Jabber;

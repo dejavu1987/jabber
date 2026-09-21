@@ -185,3 +185,24 @@ describe("When Jabber initialized with no theme", () => {
     expect(para).toMatch(/^[A-Z].+\.$/g);
   });
 });
+
+describe("Module exports", () => {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const required = require("./index");
+
+  it("returns the class straight from require(), with no .default needed", () => {
+    expect(typeof required).toBe("function");
+    const jabber = new required();
+    expect(jabber.createWord(6)).toHaveLength(6);
+  });
+
+  it("still exposes .default for callers written against older builds", () => {
+    expect(required.default).toBe(required);
+    const jabber = new required.default();
+    expect(jabber.createWord(6)).toHaveLength(6);
+  });
+
+  it("is the same class reached through the default import", () => {
+    expect(required).toBe(Jabber);
+  });
+});

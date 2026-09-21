@@ -42,8 +42,7 @@ Works in Node.js and in the browser. No runtime dependencies.
 ## Quickstart
 
 ```js
-// CommonJS — note the .default, see "Importing" below
-const Jabber = require("jabber").default;
+const Jabber = require("jabber");
 
 const jabber = new Jabber();
 
@@ -59,22 +58,28 @@ jabber.createParagraph(30);
 
 ### Importing
 
-Jabber is written in TypeScript and ships its own type declarations, using a default
-export. How you reach it depends on your module system:
+Jabber is written in TypeScript and ships its own type declarations. Every import style
+works:
+
+```js
+// CommonJS
+const Jabber = require("jabber");
+```
 
 ```ts
 // TypeScript / ES modules
 import Jabber from "jabber";
+
+// or, equivalently
+import Jabber = require("jabber");
 ```
 
-```js
-// CommonJS — the default export lands on .default
-const Jabber = require("jabber").default;
-```
-
-> **Heads up:** a bare `const Jabber = require("jabber")` gives you the module namespace
-> (`{ default: [class Jabber] }`), not the class, so `new Jabber()` throws
-> `TypeError: Jabber is not a constructor`. Use `.default` as shown above.
+> **Upgrading from 1.5.x or earlier?** Those builds used `export default`, which
+> compiles to `exports.default`, so `require("jabber")` returned
+> `{ default: [class Jabber] }` and `new Jabber()` threw
+> `TypeError: Jabber is not a constructor`. As of 1.6.0 `require("jabber")` returns the
+> class directly. `require("jabber").default` still resolves to the same class, so
+> existing code keeps working.
 
 ## Command line
 
@@ -238,6 +243,9 @@ commit log but not in the grid above.
 
 See [releases and tags](https://github.com/dejavu1987/jabber/tags) for the full list.
 
+- **1.6.0** — `require("jabber")` now returns the class directly; dropped the
+  `coveralls` dependency chain and cleared all `npm audit` findings; the published
+  package no longer ships `src/` or the test file
 - **1.5.2 – 1.5.3** — dependency updates
 - **1.5.1** — TypeScript support ([demo](https://stackblitz.com/edit/jabber-typescript?file=index.ts))
 - **1.2.0** — added `createFullName`, `createEmail` and the `avoidThemeWords` flag
