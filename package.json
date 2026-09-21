@@ -1,7 +1,7 @@
 {
   "name": "jabber",
   "version": "1.5.3",
-  "description": "Simple random word, paragraph, lorem ipsum, dummy text generator, fake name, email.",
+  "description": "Pronounceable lorem ipsum alternative — fake words, names, emails and paragraphs, with zero dependencies.",
   "main": "build/index.js",
   "files": [
     "build"
