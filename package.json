@@ -1,6 +1,6 @@
 {
   "name": "jabber",
-  "version": "1.5.3",
+  "version": "1.6.0",
   "description": "Pronounceable lorem ipsum alternative — fake words, names, emails and paragraphs, with zero dependencies.",
   "main": "build/index.js",
   "files": [
